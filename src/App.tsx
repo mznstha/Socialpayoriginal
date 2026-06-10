@@ -54,10 +54,21 @@ import {
   Upload,
   Video,
   Calendar,
-  Repeat
+  Repeat,
+  BarChart3
 } from 'lucide-react';
 import { KYCStatus, TxStatus, User as AppUser, Post, Comment, Message, Group, Transaction, MiniProgram, RecurringPayment } from './types';
 import { BalanceUpload } from './components/BalanceUpload';
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  Cell
+} from 'recharts';
 
 // High fidelity individual Auto-Dismissing Toast item
 interface LiveToastData {
@@ -158,6 +169,50 @@ export default function App() {
   const [recError, setRecError] = useState('');
   const [recSuccess, setRecSuccess] = useState('');
   const [activeTransferTab, setActiveTransferTab] = useState<'one-time' | 'recurring'>('one-time');
+  const [selectedChartDay, setSelectedChartDay] = useState<string | null>(null);
+
+  // Weekly spending calculator helper functions
+  const getWeeklySpendingData = () => {
+    if (!currentUser) return [];
+    const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const list = [];
+    const now = new Date();
+    
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(now.getDate() - i);
+      d.setHours(0, 0, 0, 0);
+      
+      const dayLabel = daysOfWeek[d.getDay()];
+      const dateLabel = d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+      
+      const dayTxs = transactions.filter(t => {
+        if (t.senderId !== currentUser.id) return false;
+        if (t.status !== TxStatus.COMPLETED) return false;
+        
+        const txDate = new Date(t.createdAt);
+        txDate.setHours(0, 0, 0, 0);
+        return txDate.getTime() === d.getTime();
+      });
+      
+      const totalSpent = dayTxs.reduce((sum, t) => sum + t.amount, 0) / 100;
+      
+      list.push({
+        day: dayLabel,
+        date: dateLabel,
+        amount: totalSpent,
+        txCount: dayTxs.length,
+        txs: dayTxs,
+        rawDate: d
+      });
+    }
+    return list;
+  };
+
+  const weeklySpendingData = getWeeklySpendingData();
+  const totalWeeklySpent = weeklySpendingData.reduce((sum, item) => sum + item.amount, 0);
+  const dailyAverageSpend = totalWeeklySpent / 7;
+  const maxSpendDay = weeklySpendingData.reduce((max, item) => item.amount > max.amount ? item : max, { amount: 0 });
 
   // Selected chat details
   const [activeChatId, setActiveChatId] = useState<string>('group-fintech'); // defaults to the Fintech Group Chat
@@ -3313,13 +3368,164 @@ return {
                     )}
 
                     {/* TABS 3: FINANCES LEDGER WALLET */}
-                    {activeTab === 'pay' && (
+                    {activeTab === 'pay' && currentUser && (
                       <motion.div
                         key="pay"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         className="space-y-6"
                       >
+                        {/* WEEKLY SPENDING SUMMARY SNAPSHOT */}
+                        <div className="frosted-glass p-5 rounded-3xl border border-slate-200/20 dark:border-slate-800/60 shadow-sm space-y-4">
+                          <div className="md:flex md:items-center md:justify-between space-y-2 md:space-y-0">
+                            <div>
+                              <div className="flex items-center space-x-2">
+                                <div className="p-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-450 rounded-xl">
+                                  <BarChart3 className="w-4 h-4 text-emerald-500" />
+                                </div>
+                                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                                  Weekly Spend Snapsheet
+                                </h3>
+                              </div>
+                              <p className="text-[11px] text-slate-450 dark:text-slate-500 mt-1">
+                                Distribution of outbound ledger clearing debits over the last 7 calendar days. Click any bar to investigate.
+                              </p>
+                            </div>
+
+                            <div className="flex items-center space-x-2 bg-slate-100/50 dark:bg-slate-950/40 p-1.5 rounded-xl border border-slate-200/5 dark:border-slate-800/80">
+                              <div className="text-center px-3 border-r border-slate-200/40 dark:border-slate-800/40 last:border-0">
+                                <p className="text-[9px] font-mono font-semibold text-slate-400 dark:text-slate-500 uppercase">Weekly Total</p>
+                                <p className="text-xs font-mono font-bold text-emerald-505 text-emerald-500">${totalWeeklySpent.toFixed(2)}</p>
+                              </div>
+                              <div className="text-center px-3 border-r border-slate-200/40 dark:border-slate-800/40 last:border-0 font-mono">
+                                <p className="text-[9px] font-mono font-semibold text-slate-400 dark:text-slate-500 uppercase">Daily Avg</p>
+                                <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">${dailyAverageSpend.toFixed(2)}</p>
+                              </div>
+                              <div className="text-center px-3 last:border-0 font-mono">
+                                <p className="text-[9px] font-mono font-semibold text-slate-400 dark:text-slate-500 uppercase">Max Peak</p>
+                                <p className="text-xs font-semibold text-red-500">${maxSpendDay.amount.toFixed(2)}</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Recharts BarChart container */}
+                          <div className="w-full h-44 mt-3">
+                            <ResponsiveContainer width="100%" height="100%">
+                              <BarChart
+                                data={weeklySpendingData}
+                                margin={{ top: 5, right: 5, left: -25, bottom: 5 }}
+                                onClick={(data: any) => {
+                                  if (data && data.activePayload && data.activePayload[0]) {
+                                    const clickedPayload = data.activePayload[0].payload;
+                                    setSelectedChartDay(prev => 
+                                      prev === clickedPayload.date ? null : clickedPayload.date
+                                    );
+                                  }
+                                }}
+                              >
+                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F015" />
+                                <XAxis 
+                                  dataKey="day" 
+                                  tick={{ fill: '#94A3B8', fontSize: 10, fontFamily: 'monospace' }}
+                                  axisLine={false}
+                                  tickLine={false}
+                                />
+                                <YAxis 
+                                  tickFormatter={(value) => `$${value}`}
+                                  tick={{ fill: '#94A3B8', fontSize: 10, fontFamily: 'monospace' }}
+                                  axisLine={false}
+                                  tickLine={false}
+                                />
+                                <Tooltip
+                                  cursor={{ fill: 'rgba(148, 163, 184, 0.08)', radius: 8 }}
+                                  content={({ active, payload }) => {
+                                    if (active && payload && payload.length) {
+                                      const d = payload[0].payload;
+                                      return (
+                                        <div className="bg-slate-950 border border-slate-800 text-white p-3 rounded-2xl shadow-xl text-[11px] font-mono space-y-1">
+                                          <p className="font-bold text-slate-300">{d.day}, {d.date}</p>
+                                          <p className="text-emerald-400 font-bold">Spent: ${d.amount.toFixed(2)}</p>
+                                          <p className="text-[9px] text-slate-500">{d.txCount} transaction(s)</p>
+                                          <p className="text-[8px] text-slate-400 italic">Click bar to lock list</p>
+                                        </div>
+                                      );
+                                    }
+                                    return null;
+                                  }}
+                                />
+                                <Bar 
+                                  dataKey="amount" 
+                                  radius={[6, 6, 0, 0]}
+                                  cursor="pointer"
+                                >
+                                  {weeklySpendingData.map((entry, index) => {
+                                    const isSelected = selectedChartDay === entry.date;
+                                    const isMax = entry.amount > 0 && entry.amount === maxSpendDay.amount;
+                                    let fillVal = '#94a3b830';
+                                    if (entry.amount > 0) {
+                                      fillVal = isMax ? '#10b981' : '#38bdf8';
+                                    }
+                                    if (isSelected) {
+                                      fillVal = '#fbbf24';
+                                    }
+                                    return (
+                                      <Cell 
+                                        key={`cell-${index}`} 
+                                        fill={fillVal}
+                                        opacity={isSelected ? 1 : 0.85}
+                                        stroke={isSelected ? '#fbbf24' : 'none'}
+                                        strokeWidth={2}
+                                      />
+                                    );
+                                  })}
+                                </Bar>
+                              </BarChart>
+                            </ResponsiveContainer>
+                          </div>
+
+                          {/* Selected Day Transaction Breakdown Drawer */}
+                          {selectedChartDay && (() => {
+                            const selectedDayData = weeklySpendingData.find(item => item.date === selectedChartDay);
+                            if (!selectedDayData) return null;
+                            return (
+                              <motion.div
+                                initial={{ opacity: 0, height: 0 }}
+                                animate={{ opacity: 1, height: 'auto' }}
+                                className="bg-slate-100/10 dark:bg-slate-950/40 rounded-2xl border border-slate-200/10 dark:border-slate-800/40 p-3.5 space-y-2.5 shadow-inner"
+                              >
+                                <div className="flex items-center justify-between border-b border-slate-200/20 dark:border-slate-800/40 pb-1.5">
+                                  <span className="text-[10px] font-mono font-bold tracking-wider text-slate-500 dark:text-slate-400 uppercase flex items-center space-x-1">
+                                    <span>🔍 Day Ledger:</span>
+                                    <span className="text-emerald-500 font-extrabold">{selectedDayData.day}, {selectedDayData.date}</span>
+                                  </span>
+                                  <span className="text-[10px] font-mono text-slate-450 dark:text-slate-400">
+                                    Debit Draft Sub-total: <strong className="text-slate-800 dark:text-slate-200">${selectedDayData.amount.toFixed(2)}</strong>
+                                  </span>
+                                </div>
+
+                                {selectedDayData.txs.length === 0 ? (
+                                  <p className="text-[10px] font-mono text-slate-400 py-2 italic text-center">No outbound wire debits registered on this calendar date.</p>
+                                ) : (
+                                  <div className="space-y-1.5 max-h-36 overflow-y-auto no-scrollbar">
+                                    {selectedDayData.txs.map(t => (
+                                      <div key={t.id} className="flex items-center justify-between p-2 bg-white/20 dark:bg-slate-900/40 rounded-xl border border-slate-200/5 dark:border-slate-800/10 text-[11px]">
+                                        <div className="flex items-center space-x-2 truncate">
+                                          <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
+                                          <span className="font-semibold text-slate-850 dark:text-slate-200">Payment to {t.recipientName}</span>
+                                          <span className="text-slate-400 dark:text-slate-500 italic truncate max-w-[150px] md:max-w-xs font-sans">({t.note || 'No memo'})</span>
+                                        </div>
+                                        <div className="font-mono text-rose-500 font-black shrink-0">
+                                          -${(t.amount / 100).toFixed(2)}
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
+                              </motion.div>
+                            );
+                          })()}
+                        </div>
+
                         {/* HOLOGRAPHIC LEDGER CARD AND TRANSFER SECTION */}
                         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                           
