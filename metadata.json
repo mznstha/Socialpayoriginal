@@ -1,0 +1,6 @@
+{
+  "name": "SocialPay Ledger Super-App",
+  "description": "Multi-module super-app combining peer clearing transfers, sandboxed micro-programs, encrypted messaging channels, and a real-time social timeline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

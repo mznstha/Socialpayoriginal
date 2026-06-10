@@ -1,0 +1,398 @@
+{
+  "users": [
+    {
+      "id": "demo-user-id",
+      "email": "demo@socialpay.io",
+      "displayName": "Sarah Jenkins",
+      "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+      "bio": "Digital nomad & fintech enthusiast ✨ Let's connect and share!",
+      "country": "USA",
+      "kycStatus": "VERIFIED",
+      "balance": 152020,
+      "currency": "USD",
+      "createdAt": "2026-06-02T09:54:45.003Z",
+      "handle": "@jenkins_nomad",
+      "coverUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+      "workplace": "SocialPay Tech Lead",
+      "relationship": "In a relationship",
+      "joinedDate": "June 2025",
+      "hobbies": [
+        "Traveling",
+        "TypeScript Engineering",
+        "Cappuccinos",
+        "Yoga"
+      ],
+      "lifeEvents": [
+        {
+          "id": "e1",
+          "date": "Dec 2025",
+          "title": "Joined SocialPay Ledger Enclave",
+          "desc": "Pre-authorized and routed micro-transfers internationally."
+        }
+      ]
+    },
+    {
+      "id": "david-user-id",
+      "email": "david@socialpay.io",
+      "displayName": "David Cho",
+      "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+      "bio": "Fullstack builder. Crypto explorer. Coffee maker.",
+      "country": "KOR",
+      "kycStatus": "VERIFIED",
+      "balance": 44000,
+      "currency": "USD",
+      "createdAt": "2026-06-02T09:54:45.003Z",
+      "handle": "@david_cho_builds",
+      "coverUrl": "https://images.unsplash.com/photo-1618005198143-d366800e49be?w=800",
+      "workplace": "W3 Ledger Architect",
+      "relationship": "Single",
+      "joinedDate": "August 2025",
+      "hobbies": [
+        "Robotics",
+        "Micro-remittance Labs",
+        "Espressos",
+        "Rock Climbing"
+      ]
+    },
+    {
+      "id": "elena-user-id",
+      "email": "elena@socialpay.io",
+      "displayName": "Elena Rostova",
+      "avatarUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150",
+      "bio": "Travel blogger. Sharing experiences around the globe ✈️🌏",
+      "country": "FRA",
+      "kycStatus": "VERIFIED",
+      "balance": 89000,
+      "currency": "USD",
+      "createdAt": "2026-06-02T09:54:45.003Z",
+      "handle": "@elena_wanderer",
+      "coverUrl": "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=800",
+      "workplace": "Wanderlust Media Publisher",
+      "relationship": "Married",
+      "joinedDate": "September 2025",
+      "hobbies": [
+        "Wanderlust writing",
+        "Parisian Café Scouting",
+        "Eiffel Photography",
+        "Heli-skiing"
+      ]
+    },
+    {
+      "id": "usr_1780395007952",
+      "email": "as@gmail.com",
+      "displayName": "Hsh",
+      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "bio": "Hello! I am a new SocialPay super-app member.",
+      "country": "USA",
+      "kycStatus": "VERIFIED",
+      "balance": 100000,
+      "currency": "USD",
+      "createdAt": "2026-06-02T10:10:07.952Z",
+      "handle": "@hsh",
+      "coverUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800"
+    },
+    {
+      "id": "usr_1780395080413",
+      "email": "an@gmail.com",
+      "displayName": "Nas",
+      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "bio": "Hello! I am a new SocialPay super-app member.",
+      "country": "USA",
+      "kycStatus": "VERIFIED",
+      "balance": 100000,
+      "currency": "USD",
+      "createdAt": "2026-06-02T10:11:20.413Z",
+      "handle": "@nas",
+      "coverUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800"
+    },
+    {
+      "id": "nepal-payment-bridge",
+      "email": "nepal@socialpay.io",
+      "displayName": "Nepal Gateway Enclave (eSewa/Khalti)",
+      "avatarUrl": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=150",
+      "bio": "Audited regional clearing gateway for Nepalese eSewa and Khalti nodes.",
+      "country": "NPL",
+      "kycStatus": "VERIFIED",
+      "balance": 10000000,
+      "currency": "NPR",
+      "createdAt": "2026-06-10T00:31:48.441Z",
+      "handle": "@nepal_clearing_node",
+      "coverUrl": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800",
+      "workplace": "Nepal National Clearing House",
+      "relationship": "Autonomous Sandbox Bridge",
+      "joinedDate": "January 2026",
+      "hobbies": [
+        "Clearing Settlement",
+        "eSewa Portal Gateway",
+        "Khalti Integration",
+        "NPR liquidity exchange"
+      ]
+    },
+    {
+      "id": "anish-shrestha-id",
+      "email": "anish@socialpay.np",
+      "displayName": "Anish Shrestha",
+      "avatarUrl": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150",
+      "bio": "Nepal payment integrator & developer from Kathmandu. Hit my node anytime to wire Rs Rupees!",
+      "country": "NPL",
+      "kycStatus": "VERIFIED",
+      "balance": 950000,
+      "currency": "NPR",
+      "createdAt": "2026-06-10T00:31:48.441Z",
+      "handle": "@anish_shrestha_ktm",
+      "coverUrl": "https://images.unsplash.com/photo-1533130061792-64b345e4a833?w=800",
+      "workplace": "KTM Software Enclave Ltd",
+      "relationship": "Engaged",
+      "joinedDate": "March 2026",
+      "hobbies": [
+        "Mountain Trekking",
+        "Himalayan Nature Photography",
+        "Local Momos",
+        "Khalti API testbed"
+      ]
+    },
+    {
+      "id": "usr_1781051508441",
+      "email": "aastacleanpro@gmail.commail.com",
+      "displayName": "Nnavya",
+      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "bio": "Hello! I am a new SocialPay super-app member.",
+      "country": "USA",
+      "kycStatus": "VERIFIED",
+      "balance": 100000,
+      "currency": "USD",
+      "createdAt": "2026-06-10T00:31:48.441Z",
+      "handle": "@nnavya",
+      "coverUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800"
+    },
+    {
+      "id": "usr_1781052617816",
+      "email": "mznpdh@gmail.com",
+      "displayName": "Mabin",
+      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "bio": "Hello! I am a new SocialPay super-app member.",
+      "country": "Nep",
+      "kycStatus": "VERIFIED",
+      "balance": 100000,
+      "currency": "USD",
+      "createdAt": "2026-06-10T00:50:17.816Z",
+      "handle": "@mabin",
+      "coverUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800"
+    },
+    {
+      "id": "usr_1781052789761",
+      "email": "jsj@gmail.com",
+      "displayName": "Hdhd",
+      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "bio": "Hello! I am a new SocialPay super-app member.",
+      "country": "USA",
+      "kycStatus": "VERIFIED",
+      "balance": 100000,
+      "currency": "USD",
+      "createdAt": "2026-06-10T00:53:09.761Z",
+      "handle": "@hdhd",
+      "coverUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800"
+    }
+  ],
+  "posts": [
+    {
+      "id": "post-1",
+      "authorId": "elena-user-id",
+      "authorName": "Elena Rostova",
+      "authorAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150",
+      "content": "Hello everyone! Extremely excited to join SocialPay. Sending money instantly while scrolling through my daily feed is next-level convenience. ☕️📱 Check out my view from the café in Paris today!",
+      "imageUrl": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800",
+      "createdAt": "2026-06-02T07:54:45.003Z",
+      "likesCount": 14,
+      "likedBy": [
+        "david-user-id"
+      ],
+      "comments": [
+        {
+          "id": "comment-1",
+          "postId": "post-1",
+          "authorId": "david-user-id",
+          "authorName": "David Cho",
+          "authorAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+          "content": "Amazing view Elena! Enjoy the coffee!",
+          "createdAt": "2026-06-02T08:24:45.003Z"
+        }
+      ],
+      "sharesCount": 2
+    },
+    {
+      "id": "post-2",
+      "authorId": "david-user-id",
+      "authorName": "David Cho",
+      "authorAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+      "content": "I just finished setting up a custom Currency Exchange Mini-Program for the SocialPay ecosystem! Developers can write modular applets right here. Sandbox engine loading perfectly.",
+      "createdAt": "2026-06-02T04:54:45.003Z",
+      "likesCount": 8,
+      "likedBy": [
+        "demo-user-id"
+      ],
+      "comments": [],
+      "sharesCount": 1
+    },
+    {
+      "id": "post_1781051604978",
+      "authorId": "usr_1781051508441",
+      "authorName": "Nnavya",
+      "authorAvatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "content": "In perth",
+      "imageUrl": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500",
+      "createdAt": "2026-06-10T00:33:24.978Z",
+      "likesCount": 0,
+      "likedBy": [],
+      "comments": [],
+      "sharesCount": 0
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-1",
+      "senderId": "david-user-id",
+      "senderName": "David Cho",
+      "senderAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+      "recipientId": "demo-user-id",
+      "content": "Hey Sarah! Welcome to SocialPay. Did you test the peer-to-peer payment features yet?",
+      "encrypted": true,
+      "createdAt": "2026-06-01T09:54:45.003Z"
+    },
+    {
+      "id": "msg-2",
+      "senderId": "demo-user-id",
+      "senderName": "Sarah Jenkins",
+      "senderAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+      "recipientId": "david-user-id",
+      "content": "Hi David! Yes, I just logged in. The interface looks incredibly clean, love the speed!",
+      "encrypted": true,
+      "createdAt": "2026-06-01T10:24:45.003Z"
+    },
+    {
+      "id": "msg-3",
+      "senderId": "david-user-id",
+      "senderName": "David Cho",
+      "senderAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+      "recipientId": "demo-user-id",
+      "content": "Awesome! Let me know if you want to try sending a request or a payment transaction.",
+      "encrypted": true,
+      "createdAt": "2026-06-01T10:54:45.003Z"
+    }
+  ],
+  "groups": [
+    {
+      "id": "group-fintech",
+      "name": "Global FinTech Hub",
+      "avatarUrl": "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=150",
+      "members": [
+        "demo-user-id",
+        "david-user-id",
+        "elena-user-id"
+      ],
+      "createdAt": "2026-06-02T09:54:45.003Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx-1",
+      "senderId": "elena-user-id",
+      "senderName": "Elena Rostova",
+      "recipientId": "demo-user-id",
+      "recipientName": "Sarah Jenkins",
+      "amount": 4500,
+      "currency": "USD",
+      "note": "Dinner split last night 🍕",
+      "status": "COMPLETED",
+      "fraudScore": 0.02,
+      "createdAt": "2026-05-31T09:54:45.003Z"
+    },
+    {
+      "id": "tx-2",
+      "senderId": "demo-user-id",
+      "senderName": "Sarah Jenkins",
+      "recipientId": "david-user-id",
+      "recipientName": "David Cho",
+      "amount": 15300,
+      "currency": "USD",
+      "note": "Hardware parts contribution",
+      "status": "COMPLETED",
+      "fraudScore": 0.05,
+      "createdAt": "2026-06-02T05:54:45.003Z"
+    },
+    {
+      "id": "tx_dep_backtest_1780395624881",
+      "senderId": "system-treasury",
+      "senderName": "Treasury Deposit Node",
+      "recipientId": "demo-user-id",
+      "recipientName": "Sarah Jenkins",
+      "amount": 15000,
+      "currency": "USD",
+      "note": "Deposit via ACH Bank Wire (USA) [SIMULATION_BACKTEST]",
+      "status": "COMPLETED",
+      "fraudScore": 0.0001,
+      "createdAt": "2026-06-02T10:20:24.881Z"
+    },
+    {
+      "id": "tx_p2p_backtest_1780395624883",
+      "senderId": "demo-user-id",
+      "senderName": "Sarah Jenkins",
+      "recipientId": "david-user-id",
+      "recipientName": "David Cho",
+      "amount": 7550,
+      "currency": "USD",
+      "note": "Co-working rental lease contribution [SIMULATION_BACKTEST]",
+      "status": "COMPLETED",
+      "fraudScore": 0.012,
+      "createdAt": "2026-06-02T10:20:24.883Z"
+    },
+    {
+      "id": "tx_sim_twenty_1781052934378",
+      "senderId": "demo-user-id",
+      "senderName": "Sarah Jenkins",
+      "recipientId": "david-user-id",
+      "recipientName": "David Cho",
+      "amount": 2000,
+      "currency": "USD",
+      "note": "Simulation: Premium Coffee micro-wire [Asynchronously swept & cleared by BullMQ worker]",
+      "status": "COMPLETED",
+      "fraudScore": 0.0057,
+      "createdAt": "2026-06-10T00:55:34.379Z"
+    }
+  ],
+  "miniPrograms": [
+    {
+      "id": "weather-widget",
+      "ownerId": "david-user-id",
+      "name": "Atmosphere Live",
+      "description": "Get location forecasts, live telemetry & atmospheric insights dynamically.",
+      "iconUrl": "CloudSun",
+      "version": "1.2.0",
+      "code": "// Interactive weather widget logic\nconst cities = [\n  { name: 'Seoul', temp: '18°C', condition: 'Sunny ☀️', moisture: '45%' },\n  { name: 'Paris', temp: '14°C', condition: 'Mild Rain 🌧️', moisture: '88%' },\n  { name: 'New York', temp: '22°C', condition: 'Partly Cloudy ⛅', moisture: '60%' },\n  { name: 'Singapore', temp: '31°C', condition: 'Humid Thunderstorms ⛈️', moisture: '90%' }\n];\nreturn { cities };",
+      "isActive": true,
+      "permissions": []
+    },
+    {
+      "id": "currency-converter",
+      "ownerId": "david-user-id",
+      "name": "Dynamic Swap Rates",
+      "description": "Simulate financial currency matrix swaps instantly across world denominations.",
+      "iconUrl": "TrendingUp",
+      "version": "1.0.1",
+      "code": "const rates = { USD: 1, EUR: 0.92, KRW: 1380, JPY: 156 };\nreturn { rates };",
+      "isActive": true,
+      "permissions": []
+    },
+    {
+      "id": "calc-widget",
+      "ownerId": "elena-user-id",
+      "name": "Micro Ledger Calculator",
+      "description": "Quick micro arithmetic for dividing P2P bills, shares, and tax percentages.",
+      "iconUrl": "Calculator",
+      "version": "1.0.0",
+      "code": "return { operations: ['+', '-', '*', '/'] };",
+      "isActive": true,
+      "permissions": []
+    }
+  ]
+}

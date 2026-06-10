@@ -1,0 +1,52 @@
+{
+  "flags": {
+    "payment_new_fraud_detection": {
+      "enabled": true,
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on"
+    },
+    "chat_e2e_encryption": {
+      "enabled": true,
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on"
+    },
+    "feed_algorithm_v2": {
+      "enabled": false,
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off"
+    },
+    "mini_programs": {
+      "enabled": true,
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on"
+    },
+    "dark_mode": {
+      "enabled": true,
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on"
+    },
+    "web_push_notifications": {
+      "enabled": true,
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on"
+    }
+  }
+}

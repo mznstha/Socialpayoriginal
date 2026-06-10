@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+.git
+.github
+.env
+.env.local
+.env.production
+*.log
+.DS_Store
+Dockerfile
+docker-compose*.yml

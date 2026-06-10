@@ -1,11 +1,36 @@
-<div align="center">
+# SocialPay Ledger Super-App
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+An institutional-grade React SPA, styled with elegant, futuristic frosted-glass visual treatments on Tailwind CSS and fueled by a secure custom Express server.
 
-  <h1>Built with AI Studio</h2>
+## 🛠️ Tech Stack & Integrations
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Client Framework**: React 19 (TypeScript) on Vite
+- **Server Framework**: Express Node Ecosystem with `tsx` dynamic types and custom middleware routing
+- **Styling Paradigm**: Tailwind CSS 4.x featuring beautiful ambient glassmorphic textures
+- **Animation Motion**: Framer Motion (`motion/react`) for fluid component state transitions
+- **Runtime Deployment**: Configured for instant Docker orchestration & scalable Dokploy deployments
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+---
 
-</div>
+## 🚀 Commands & Development Cycles
+
+### 1. Direct Startup
+Install standard system node modules and spin up local execution matching the reverse proxy configuration.
+```bash
+npm install
+npm run dev
+```
+
+### 2. Standalone Containerization
+Build a robust Docker container and expose local execution cleanly on port `3000`:
+```bash
+docker build -t socialpay:latest .
+docker run -p 3000:3000 socialpay:latest
+```
+
+### 3. Verification & Safety Audits
+Validate type boundaries and check layout constraints silently before deployment tasks.
+```bash
+npm run lint
+npm run build
+```
